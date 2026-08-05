@@ -8,3 +8,9 @@ The raw reads were analyzed and filtered on NanoPlot & NanoFilt respectively
 NanoPlot --summary sequencing_summary_txt --N50 --loglength -o PRR_2021
 gunzip -c minion_pass_fail.fastq.gz | NanoFilt -q 8 -l 1000 | gzip > filter_minion_reads.fastq.gz
 ```
+# de novo error correction tool for erroneous long reads 
+Ratatosk was used to improve the quality of ONT raw reads
+```bash
+Ratatosk correct -s short_reads.txt -l filter_minion_reads.fastq.gz \
+-G -o rata2.corrected_minion.reads -v
+```
