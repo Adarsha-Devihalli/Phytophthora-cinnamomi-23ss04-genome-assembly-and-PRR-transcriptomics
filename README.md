@@ -41,7 +41,13 @@ The most contiguous de novo assembly was used as reference to merge other 3 de n
 ```bash
 merge_wrapper.py -hco 5.0 -c 1.5 -l 200000 -ml 5000 -q query_assembly.fa -r self_assembly.fa
 ```
-# QC on Illumina short reads
+# Scaffolding the draft assembly
+```bash
+ntLink scaffold gap_fill target=quickmerge.fasta reads=rata.corrected_minion.reads.fastq.gz k=32 w=250 overlap=True
+```
+# Polishing the assembly using short reads
+
+## QC on Illumina short reads
 Quality of raw reads were checked on FastQC and adapters were trimmed used trimmomatic
 ```bash
 fastqc P-cinnamomi_S1_L001_R1_001.fastq -outdir ./FastQC
@@ -50,4 +56,11 @@ fastqc P-cinnamomi_S1_L001_R2_001.fastq -outdir ./FastQC
 trimmomatic PE P-cinnamomi_S1_L001_R1_001.fastq.gz P-cinnamomi_S1_L001_R2_001.fastq.gz P-cinnamomi_S1_L001_R1_trimmed.paired.fastq.gz P-cinnamomi_S1_L001_R1_trimmed.unpaired.fastq.gz P-cinnamomi_S1_L001_R2_trimmed.paired.fastq.gz P-cinnamomi_S1_L001_R2_trimmed.unpaired.fastq.gz \
 ILLUMINACLIP:$HOME/Trimmomatic-0.39/adapters/TruSeq3-PE.fa:2 SLIDINGWINDOW:1:10 MINLEN:25
 ```
-# 
+## Polishing the assembly
+FMLRC2 was used to polish the assembly using the short reads as evidence
+```bash
+fmlrc2 $HOME/indexing/comp_msbwt.npy \
+$HOME/pcinn_assemblies/pcinn_assembly_ntLink.5rounds.fa \
+pcinn_error_corrected_round5assembly.fa
+```
+
