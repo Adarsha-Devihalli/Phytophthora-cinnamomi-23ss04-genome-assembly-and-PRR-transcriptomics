@@ -29,7 +29,7 @@ perl smartdenovo_env/bin/smartdenovo.pl -p smart.rata.assembly \
 -c 1 rata.corrected_minion.reads.fastq.gz > smart.rata.assembly.mak \
 make -f smart.rata.assembly.mak
 ```
-## Necat -> purgehoplotigs
+## Necat -> purgehaplotigs
 ```bash
 perl necat_env/share/necat-0.0.1_update20200803-4/bin/necat.pl assemble pcinn_config.txt
 
