@@ -14,3 +14,25 @@ Ratatosk was used to improve the quality of ONT raw reads
 Ratatosk correct -s short_reads.txt -l filter_minion_reads.fastq.gz \
 -G -o rata2.corrected_minion.reads -v
 ```
+# De novo genome assembly on multiple assembly platforms
+## Flye
+```bash
+flye --nano-raw $HOME/filter_minion_reads.fastq.gz --out-dir out_flyeminionseq2 --threads 30
+```
+## Raven
+```bash
+raven -t 30 filter_minion_reads.fastq.gz --graphical-fragment-assembly pcinn_raven.gfa > pcinn_raven.fasta
+```
+## Smartdenovo
+```bash
+perl smartdenovo_env/bin/smartdenovo.pl -p smart.rata.assembly \
+-c 1 rata.corrected_minion.reads.fastq.gz > smart.rata.assembly.mak \
+make -f smart.rata.assembly.mak
+```
+## Necat -> purgehoplotigs
+```bash
+perl necat_env/share/necat-0.0.1_update20200803-4/bin/necat.pl assemble pcinn_config.txt
+
+purge_haplotigs purge -g $HOME/necat/pcinn/6-bridge_contigs/bridged_contigs.fasta \
+-c coverage_stats.csv
+```
