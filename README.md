@@ -1,7 +1,7 @@
 # Phytophthora-cinnamomi-23ss04-genome-assembly-and-PRR-transcriptomics
 Phytophthora cinnamomi is the primary causal agent of Phytophthora root rot in true fir (Abies spp.) Christmas trees. This study generated valuable genomic and transcriptomic knowledge base for the Abies-Phytophthora pathosystem. We assembled high quality genome of a highly aggressive isolate called 23ss04.
 
-# QC on the ONT and Illumina raw reads
+# QC on the ONT raw reads
 ## QC on Nanopore raw reads
 The raw reads were analyzed and filtered on NanoPlot & NanoFilt respectively
 ```bash
@@ -36,3 +36,18 @@ perl necat_env/share/necat-0.0.1_update20200803-4/bin/necat.pl assemble pcinn_co
 purge_haplotigs purge -g $HOME/necat/pcinn/6-bridge_contigs/bridged_contigs.fasta \
 -c coverage_stats.csv
 ```
+## Quickmerge to merge all the denovo assemblies
+The most contiguous de novo assembly was used as reference to merge other 3 de novo assemblies to produce the final draft assembly
+```bash
+merge_wrapper.py -hco 5.0 -c 1.5 -l 200000 -ml 5000 -q query_assembly.fa -r self_assembly.fa
+```
+# QC on Illumina short reads
+Quality of raw reads were checked on FastQC and adapters were trimmed used trimmomatic
+```bash
+fastqc P-cinnamomi_S1_L001_R1_001.fastq -outdir ./FastQC
+fastqc P-cinnamomi_S1_L001_R2_001.fastq -outdir ./FastQC
+
+trimmomatic PE P-cinnamomi_S1_L001_R1_001.fastq.gz P-cinnamomi_S1_L001_R2_001.fastq.gz P-cinnamomi_S1_L001_R1_trimmed.paired.fastq.gz P-cinnamomi_S1_L001_R1_trimmed.unpaired.fastq.gz P-cinnamomi_S1_L001_R2_trimmed.paired.fastq.gz P-cinnamomi_S1_L001_R2_trimmed.unpaired.fastq.gz \
+ILLUMINACLIP:$HOME/Trimmomatic-0.39/adapters/TruSeq3-PE.fa:2 SLIDINGWINDOW:1:10 MINLEN:25
+```
+# 
