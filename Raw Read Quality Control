@@ -1,0 +1,24 @@
+# *Phytophthora cinnamomi* Genome Assembly Workflow
+
+This document outlines the step-by-step bioinformatics pipeline used to assemble, polish, and evaluate the *Phytophthora cinnamomi* genome.
+
+---
+
+## 1. Raw Read Quality Control
+
+### Description
+Before assembly, raw sequencing reads were assessed for quality, adapter contamination, and low-quality bases using FastQC. Adapters and low-quality bases ($Q < 20$) were removed using fastp.
+
+### Code
+```bash
+# Run initial quality check
+fastqc raw_reads_R1.fastq.gz raw_reads_R2.fastq.gz -o quality_reports/
+
+# Trim adapters and low-quality bases
+fastp \
+  -i raw_reads_R1.fastq.gz \
+  -I raw_reads_R2.fastq.gz \
+  -o trimmed_R1.fastq.gz \
+  -O trimmed_R2.fastq.gz \
+  -h fastp_report.html \
+  -q 20 -w 8
