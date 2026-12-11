@@ -69,3 +69,6 @@ ntLink's minimizer based mapping was used for overlap detection, gap filling, an
 ntLink scaffold gap_fill target=pcinn_error_corrected_round5assembly.fa reads=rata.corrected_minion.reads.fastq.gz k=32 w=250 overlap=True
 ```
 
+# Differential Expression Analysis (DEA) of _P. cinnamomi_'s response to R and S host fir trees
+##QC on the RNASeq PE raw reads
+
