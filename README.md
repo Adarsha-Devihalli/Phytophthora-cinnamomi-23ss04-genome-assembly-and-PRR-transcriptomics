@@ -63,4 +63,9 @@ fmlrc2 $HOME/indexing/comp_msbwt.npy \
 $HOME/pcinn_assemblies/pcinn_assembly_ntLink.5rounds.fa \
 pcinn_error_corrected_round5assembly.fa
 ```
+## Post polishing scaffolding using ntLink for the final assembly
+ntLink's 
+```bash
+ntLink scaffold gap_fill target=pcinn_error_corrected_round5assembly.fa reads=rata.corrected_minion.reads.fastq.gz k=32 w=250 overlap=True
+```
 
