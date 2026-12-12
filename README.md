@@ -87,5 +87,17 @@ hisat2 -p 12 --dta -x $HOME/HISAT2_alignment/masked.Pc.index \
 -S $HOME/HISAT2_alignment/${name}_Pcreads.sam
 done
 ```
+## Count matrix was generated using featureCounts
+```bash
+eatureCounts \
+  -T 8 \
+  -p \
+  -s 2 \
+  -t exon \
+  -g gene_id \
+  -a /rsstu/users/j/jwhiteh2/USDA_EGP_2021_Whitehill_LMD/Pc_reads22/easel_filtered.gtf \
+  -o De_2023.txt \
+  *.sorted.bam
+```
 
 
