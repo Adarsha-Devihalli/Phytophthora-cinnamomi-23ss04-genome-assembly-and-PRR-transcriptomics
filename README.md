@@ -68,7 +68,24 @@ ntLink's minimizer based mapping was used for overlap detection, gap filling, an
 ```bash
 ntLink scaffold gap_fill target=pcinn_error_corrected_round5assembly.fa reads=rata.corrected_minion.reads.fastq.gz k=32 w=250 overlap=True
 ```
+## TE annotation
+Earl Grey transposable elements annotation pipeline was used to build de novo repeat library with RepeatModeler2 and mask the repetitive sequences.
+```bash
+earlGrey -g 23ss04.fna -s phytophthoraCinnamomi -o /RE_23ss04 -t 16
+```
 
 # Differential Expression Analysis (DEA) of _P. cinnamomi_'s response to R and S host fir trees
-##QC on the RNASeq PE raw reads
+## RNASeq reads mapped to masked 23ss04 genome assembly using HISAT2
+```bash
+hisat2-build masked_assembly.fa masked.Pc.index
+
+for file in *_PcreadstR1.fastq.gz;
+do
+name=$(basename $file _PcreadstR1.fastq.gz);
+hisat2 -p 12 --dta -x $HOME/HISAT2_alignment/masked.Pc.index \
+-1 ${name}_PcreadstR1.fastq.gz -2 ${name}_PcreadsR2.fastq.gz \
+-S $HOME/HISAT2_alignment/${name}_Pcreads.sam
+done
+```
+
 
